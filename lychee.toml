@@ -1,10 +1,13 @@
-# Link checking for the built site (site/). Used by CI and `make check`.
+# Link checking for the built site (site/). Used by CI and scripts/check.sh.
 max_retries = 2
-timeout = 20
+timeout = 30
 accept = ["200..=299", "403", "429"]
 exclude = [
   "^https://(www\\.)?linkedin\\.com",   # blocks automated requests
   "^https://medium\\.com",              # blocks automated requests
   "^http://127\\.0\\.0\\.1",
+  "^https://rakshithbn\\.dev",           # the site's own pages; the strict build already checks these
+  "^https://icip2022challenge\\.piclab\\.ai", # slow academic host that times out; loads in a browser
+  "^https://github\\.com/acme-corp",     # sample org in the How GitHub Works example
   "fonts\\.(googleapis|gstatic)\\.com",
 ]
