@@ -28,7 +28,7 @@ jobs:
       - name: Install MkDocs and plugins
         run: pip install -r requirements.txt
 
-      - name: Build (strict: broken internal links fail)
+      - name: "Build (strict: broken internal links fail)"
         run: mkdocs build --strict
 
       - name: Lint prose with Vale
