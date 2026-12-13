@@ -1,2 +1,8 @@
 .venv
 .DS_Store
+
+# Built by CI (mkdocs gh-deploy); not tracked on main
+site/
+# Downloaded by `vale sync`
+.vale/styles/*
+!.vale/styles/config/

@@ -1,0 +1,25 @@
+/* GitHub workflow chart (blog/github-workflow.md) */
+.ghwf{--gh-f:#1240e0;--gh-ok:#087238;--gh-bad:#c2271a;--gh-y:#ffe600;margin:1.5rem 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.dark .ghwf{--gh-f:#86a2ff;--gh-ok:#55c98a;--gh-bad:#ff806f}
+.ghwf-scroll{overflow-x:auto}
+.ghwf svg{display:block;width:2080px;max-width:none;height:auto;color:var(--foreground)}
+.ghwf svg text{fill:currentColor;font:500 13px var(--default-font-family,system-ui),sans-serif}
+.ghwf svg .lt{font-weight:700;font-size:15px}
+.ghwf svg .ls,.ghwf svg .m{fill:var(--muted-foreground)}
+.ghwf svg .cm{font:13px ui-monospace,Menlo,monospace}
+.ghwf svg .bt{font-weight:700}
+.ghwf svg text.bad{fill:var(--gh-bad)}.ghwf svg text.ok{fill:var(--gh-ok)}
+.ghwf .pl{fill:var(--muted);fill-opacity:.45}.ghwf .pc{fill:var(--muted)}
+.ghwf .sub{stroke:var(--border);stroke-dasharray:2 5}.ghwf .gd{stroke:var(--border);stroke-dasharray:1 4}
+.ghwf .num{fill:var(--background);stroke:currentColor;stroke-width:1.5}.ghwf .nt{font-weight:700}
+.ghwf a:hover .num,.ghwf a:focus .num{fill:var(--gh-y)}.ghwf a:hover .nt,.ghwf a:focus .nt{fill:#111}
+.ghwf .main{stroke:currentColor;stroke-width:4}.ghwf .fl,.ghwf .fr{stroke:var(--gh-f);stroke-width:3}.ghwf .fl{stroke-width:2}
+.ghwf .prl{stroke:currentColor;stroke-dasharray:6 5}
+.ghwf .ar{stroke:currentColor;stroke-width:1.6}.ghwf .ar.b{stroke:var(--gh-f)}.ghwf .ar.ds{stroke-dasharray:4 4}
+.ghwf .dk{fill:currentColor}.ghwf .do{fill:var(--background);stroke:currentColor;stroke-width:2}.ghwf .db{fill:var(--gh-f)}
+.ghwf .dG{fill:var(--gh-ok)}.ghwf .dr{fill:var(--gh-bad)}.ghwf .dy{fill:var(--gh-y);stroke:#111;stroke-width:2}
+.ghwf .bx,.ghwf .tag{fill:var(--background);stroke:currentColor;stroke-width:1.5}
+.ghwf .bx.ok{stroke:var(--gh-ok);stroke-width:2}.ghwf .bx.bad{stroke:var(--gh-bad);stroke-width:2}
+.ghwf .xb{stroke:var(--gh-bad);stroke-width:3}
+.ghwf figcaption{padding:10px 14px;font-size:14px;color:var(--muted-foreground);border-top:1px solid var(--border)}
+.ghwf-note{font-size:13px;color:var(--muted-foreground)}

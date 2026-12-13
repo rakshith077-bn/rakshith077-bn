@@ -1,56 +1,98 @@
 title: Mass Spectrometry
 
-### Dataset
+Identifying bacterial species from their MALDI-TOF mass spectra. Each species leaves a spectral fingerprint, but closely related species leave nearly identical ones. This project cleans the spectra, picks out the peaks that matter, and studies how taxonomic closeness makes some species hard to tell apart.
 
-The dataset consists of 571 mass spectra values from 213 strains representing 20 Gram-Positive & 20 Gram-Negative bacterial species. An in vitro mock-up mixture dataset was created, with 10 selected pairs of species with varying taxonomic proximities consisting from the same species with same genus, different genera and Gram types. Each mixture was prepared at 9 concentration ratios with 2 replicates, resulting in a dataset of 360 spectral values. The dataset also includes 80 pure spectra samples. The dataset has 571 instances, 1301 features, 20 classes, and 1300 numeric values.
+<p class="facts"><span>571 spectra</span><span>213 strains</span><span>1,300 features</span><span>Multi-label</span></p>
 
-### Objective
+## The data
 
-The dataset exhibits an analyze and classify objective  based on a unique mass spectral fingerprint. It includes information about the number of bacterial strains and pure mass spectra values for each species making it a unique multilabel classification problem. (Ie, Species name: Bacillus Cereus, Species ID: BAC.CEU, No. of Strains: 10, No. of Spectra: 26). In published articles, an extended version of the SVM classification approach is in practice. SVM is usually implemented in cases of binary classification, where a rule is implied to classify instances from vector space X = R2  into 2 half spaces. The dataset can be represented as an open-ended decision tree, necessitating building a novel approach, driven by questions - Does CNNs perform better than naive approaches to pure spectra label classifications as the spectra exhibits spatial dependencies? and What performance measure benchmarks and approaches could be adopted as therefore standard, in classifying large dimensional spectral data with spatial dependencies? The presented approach in this abstract aims to ensure effective distribution of classes is conserved through splitting of data by nested cross validation approach since it is a relatively smaller dataset and to also prevent overfitting during hyperparameter tuning.
-	
-A subset of the presented dataset contains a certain number of species that are exigent to predict, thus the presented approach in this abstract also considers evaluating hamming loss function, Micro & Macro precisions through LRAP evaluation where this subset is evaluated by ranking of labels for each sample. Additionally, when working with decision trees, specific plots to see how the decision tree arrives at a solution is possible, thus helping us fine tune the model to the dataset further, this assists in better prediction, enhancing the model's predictive & classification accuracy, whilst  also allowing us to choose from efficient approaches (XGBoost, LightGBM classifiers) to specificate the model to the dataset in great detail. 
+| | |
+|---|---|
+| Pure spectra | 571 spectra from 213 strains of 20 Gram-positive and 20 Gram-negative species |
+| Features | 1,300 numeric intensity values per spectrum |
+| Mixtures | 10 species pairs at varying taxonomic distance (same genus, different genera, different Gram type), each at 9 concentration ratios with 2 replicates: 360 spectra, plus 80 pure spectra |
 
+Each species carries its strain and spectrum counts; for example *Bacillus cereus* (ID `BAC.CEU`) has 10 strains and 26 spectra.
 
-### Methods Applied
+## The questions
 
-#### Smoothing
+Published work mostly extends support vector machines, which are built for binary splits. This dataset is multi-label and high-dimensional, with spatial structure along the spectrum, so the project asked:
 
-The Savitzky-Golay filter is applied to the spectra represented by a vector to obtain smooth intensity values while preserving key features within the spectral data. Normalization is performed before applying smoothing. This was primarily required as the feature scale varies widely within the entire spectra values and the presence of more than 30% of the spectra containing values 0 which would be considered as outliers. During normalization, to address the presence of values 0 which would result in inconsistent data, the spectra is divided by its sum and if the sum results in 0, it is replaced with NaN to avoid division by 0 and the NaN's are then replaced with 0 to ensure the spectra value remains consistent without loss of information.
+1. Do convolutional networks beat simpler approaches at labelling pure spectra, given that spectra have spatial dependencies?
+2. Which evaluation measures and methods should be standard for large spectral data with spatial dependencies?
 
-After normalization, the Savitzky-Golay filter is applied to fit successive polynomial functions to the subsets of the spectral values therefore helping reduce the loss of key features like peak height whilst reduction of noise. The data consists of a set of points xi, yi; j = 1…n, where xi is an independent variable and yi is an observed value. They are treated with a set of m convolution coefficients given by Ci according to the expression.
+## Approach
+
+<figure class="dia"><div class="dia-scroll"><svg viewBox="0 0 1180 102" style="min-width:944px;aspect-ratio:1180/102" role="img" aria-label="Spectrometry processing pipeline"><defs><marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect x="10" y="16" width="160" height="70" rx="8" class="db "/><text x="90.0" y="47.0" text-anchor="middle" class="dt">Raw spectra</text><text x="90.0" y="65.0" text-anchor="middle" class="ds">571 × 1,300</text><line x1="172" y1="51.0" x2="207" y2="51.0" class="da" marker-end="url(#da)"/><rect x="210" y="16" width="160" height="70" rx="8" class="db "/><text x="290.0" y="47.0" text-anchor="middle" class="dt">Normalize</text><text x="290.0" y="65.0" text-anchor="middle" class="ds">divide by sum</text><line x1="372" y1="51.0" x2="407" y2="51.0" class="da" marker-end="url(#da)"/><rect x="410" y="16" width="160" height="70" rx="8" class="db "/><text x="490.0" y="47.0" text-anchor="middle" class="dt">Savitzky–Golay</text><text x="490.0" y="65.0" text-anchor="middle" class="ds">smooth, keep peaks</text><line x1="572" y1="51.0" x2="607" y2="51.0" class="da" marker-end="url(#da)"/><rect x="610" y="16" width="160" height="70" rx="8" class="db "/><text x="690.0" y="47.0" text-anchor="middle" class="dt">ALS baseline</text><text x="690.0" y="65.0" text-anchor="middle" class="ds">pybaselines</text><line x1="772" y1="51.0" x2="807" y2="51.0" class="da" marker-end="url(#da)"/><rect x="810" y="16" width="160" height="70" rx="8" class="db "/><text x="890.0" y="47.0" text-anchor="middle" class="dt">Peak picking</text><text x="890.0" y="65.0" text-anchor="middle" class="ds">intensity ≥ r</text><line x1="972" y1="51.0" x2="1007" y2="51.0" class="da" marker-end="url(#da)"/><rect x="1010" y="16" width="160" height="70" rx="8" class="db "/><text x="1090.0" y="47.0" text-anchor="middle" class="dt">Models</text><text x="1090.0" y="65.0" text-anchor="middle" class="ds">nested CV · LRAP</text></svg></div><figcaption>Each spectrum is normalized, smoothed, baseline-corrected and reduced to its peaks before any model sees it.</figcaption></figure>
+
+- **Nested cross-validation** keeps the class distribution intact in every split, which matters for a small dataset, and prevents overfitting during hyperparameter tuning.
+- **Ranking-based evaluation.** Some species are especially hard to predict, so the evaluation adds Hamming loss and micro and macro precision through label ranking average precision (LRAP), which scores how well each sample's labels are ranked.
+- **Tree-based models** such as XGBoost and LightGBM, whose decision paths can be plotted to see how the model reaches an answer and tune it further.
+
+## Preprocessing
+
+Raw spectra vary widely in scale, and more than 30% of values are zero. Four steps turn them into comparable, low-noise inputs.
+
+### 1. Normalization
+
+Each spectrum is divided by its sum so spectra share a scale. A spectrum whose sum is zero would divide by zero, so its result is set to `NaN` and then replaced with 0. The spectrum stays consistent and no information is lost.
+
+### 2. Smoothing: Savitzky–Golay filter
+
+The filter fits successive low-order polynomials to windows of the spectrum. Unlike a moving average, it reduces noise while keeping features such as peak height. For points $(x_j, y_j)$, $j = 1 \ldots n$, each smoothed value is a weighted sum of its neighbours with $m$ convolution coefficients $C_i$:
+
 $$
-y_{j} = \sum_{i=(1-m)/2}^{(m-1)/2} C_{i}y_{i+j}
+Y_{j} = \sum_{i=(1-m)/2}^{(m-1)/2} C_{i}\, y_{j+i}
 $$
 
-#### Baseline Correction
+### 3. Baseline correction: asymmetric least squares
 
-Asymmetric Least Square method is applied to derive smoother baseline function. This is adopted because generally peaks and baseline points have positive and negative deviations respectively, ALS penalizes the positive deviations more when compared to the negative deviations, thus resulting in a smoother baseline. Pybaselines allows an iterative approach where the penalties are described and repeated for a number of iterations. The minimized function is given by $$ S = \sum_{i=1}^{N} w_{i}(y_{i} - z_{i})^{2} + \lambda \sum_{i=1}^{N-d} (\Delta^{d}z_{i})^{2} $$, where, __wi__  is the weight that is adjusted based on __yi__ , __zi__ is the baseline at index __i__, __yi__  is the observed intensity at index i, and whose linear system is given by $$ (W + \lambda D_{d}^{T}D_{d})z = Wy $$where, 
+Peaks sit above the baseline and noise dips below it. Asymmetric least squares (ALS) penalizes positive deviations more than negative ones, so the fitted baseline follows the floor of the spectrum rather than its peaks. The [pybaselines](https://pybaselines.readthedocs.io) implementation repeats this for a set number of iterations, minimizing
+
 $$
-w_{i} = 
-\begin{cases} 
+S = \sum_{i=1}^{N} w_{i}(y_{i} - z_{i})^{2} + \lambda \sum_{i=1}^{N-d} (\Delta^{d}z_{i})^{2}
+$$
+
+where $y_i$ is the observed intensity, $z_i$ the baseline at index $i$, and $w_i$ a weight that depends on which side of the baseline the point falls:
+
+$$
+w_{i} =
+\begin{cases}
 p & \text{if } y_{i} > z_{i} \\
 1 - p & \text{if } y_{i} < z_{i}
 \end{cases}
 $$
 
-#### Peak Picking
+The baseline is the solution of the linear system $(W + \lambda D_{d}^{T}D_{d})z = Wy$.
 
-Peak picking is performed by identifying spectra values meeting a specified intensity threshold r, which can be formally defined as a vector of spectra values x  R, where a set of peaks represented by z for each x  R, where each peak must have an intensity value zr. A recent study Impact of Adjusting the Minimum Signal-Intensity Threshold in MALDI-TOF MS: a Metrics-Based Overview, states the impact of adjusting the minimum signal-intensity threshold on the performance of MALDI-TOF mass spectrometry. The approach addresses the impact of tweaking the threshold intensity or signal intensity to mitigate the resulting noise increase through increased laser shots and ensemble averaging whose impact is observed across three aspects of MALDI-TOF mass spectrometry. The default minimum signal intensity threshold value set to 600 arbitrary units led to the exclusion of low-intensity peaks. Lowering the threshold to 3 arbitrary units enabled detecting greater numbers of needed peaks resulting in 50-100% increase in the number of peaks detected for bacteria Ewingella Americana and also amongst bacteria's like Penicillium Olsonii and Pholcus Manueli. If the threshold value is decreased, it also means picking up more peaks which could increase the noise. This was addressed by combining the lower threshold value with an increased number of answer shots, typically between 2,00 to 10,000 resulting in ensemble averaging reducing the random noise and improving the signal-to-noise ratio of the detected peaks.
+### 4. Peak picking
 
-### Defining Taxonomic Proximites
+A peak is any value at or above an intensity threshold $r$. Choosing $r$ is a trade-off. A study of MALDI-TOF signal thresholds (*Impact of Adjusting the Minimum Signal-Intensity Threshold in MALDI-TOF MS: a Metrics-Based Overview*) found that the default of 600 arbitrary units excluded low-intensity peaks, and that lowering it to 3 increased detected peaks by 50–100% for organisms such as *Ewingella americana*. A lower threshold also picks up more noise; the study offset this with more laser shots, typically 2,000 to 10,000, whose ensemble averaging reduced random noise and improved the signal-to-noise ratio.
 
-Similarity between species, irrespective of their Genus, when using MALDI-TOF mass spectral data increases with their taxonomic proximities. Figure 2 includes the dendrogram built on top of the heatmap. But considering the additional complexities of this visualization, and the nature of understandability, in Tabular Phase 3, the dendrogram separating the species/genera was plotted separately.
+## Taxonomic proximity
 
-The similarities between pairs of species increases with increase in their taxonomic proximity, making combined fingerprints of species from the same genus harder to discriminate. Bacillus cereus and Bacillus thuringiensis are species of the same order which belong to the same Genera - Bacillus, these bacteria have very similar taxonomic proximites which make them very hard to discriminate. A study named Bacillus anthracis, Bacillus cereus, and Bacillus thuringiensis—One Species on the Basis of Genetic Evidence mentioned the only established difference between B. cereus and B. thuringiensis strains is the presence of genes coding for the insecticidal toxins, usually present on plasmids. If these plasmids are lost, B. thuringiensis can no longer be distinguished from B. cerus. Furthermore, the results are in agreement with the view of B. cereus  as the more ancestral species with many of the strains belonging to the variants B. anthracis and B. thuringiensis encoding their most characteristic phenotypic properties from extrachromosomal DNA. Whereas, some of the relatively easier to find species belong to Genus Clostridium. Clostridium difficile and glycolicum. Though related, they have a much distinct metabolic and proteomic profile to each of them, making them distinct even when they belong to the same Genera.
+The closer two species are taxonomically, the more alike their MALDI-TOF spectra, and the harder their combined fingerprints are to separate. Two cases show both ends.
 
-### Binarization
+### Hard to separate: *Bacillus cereus* and *B. thuringiensis*
 
-Looking into the properties/characteristics of all the bacteria present the binarization of the most prominent, and the follow through of the approved questions made a few species stand out from each other in terms of taxonomical proximites. From observations from Figure 3, the Sheigella family consists of (S. boydii, S. flexneri and, S. sonnei) is closely related to the Escherichia family (E. coli). Some strains of the Shigella are usually considered to be another variant of the Esecherichia genre, and the mass spectra of both the species are extremely similar to each other due to the fact that these both share a large number of proteins which leads to overlapping during spectral profiling thus making them especially hard to discriminate. 
+Both belong to the genus *Bacillus* and are extremely close. Genetic evidence suggests *B. anthracis*, *B. cereus* and *B. thuringiensis* may be one species: the only established difference between *B. cereus* and *B. thuringiensis* is the genes for insecticidal toxins, usually carried on plasmids. If those plasmids are lost, *B. thuringiensis* can no longer be told apart from *B. cereus*.
 
-Shigellae are Gram-negative, nonmotile, facultatively anaerobic, non-spore-forming rods. Shigella are differentiated from the closely related Escherichia coli on the basis of pathogenicity, physiology (failure to ferment lactose or decarboxylate lysine) and serology. The genus is divided into four serogroups with multiple serotypes: A (S dysenteriae, 12 serotypes); B (S flexneri, 6 serotypes); C (S boydii, 18 serotypes); and D (S sonnei, 1 serotype). 
+### Easier: *Clostridium difficile* and *C. glycolicum*
 
-Biochemical characteristics and serotyping are usually used to identify the species. However, many isolates cannot be distinguished as either E. coli or Shigella spp. Molecular methods such as 16S rRNA gene sequencing and protein signature-based matrix-assisted laser desorption/ionization-time of flight mass spectrometry (MALDI-TOF MS) are unable to differentiate Shigella spp. from E. coli. Further, Shigella-like strains of E. coli(enteroinvasive E. coli, EIEC) causing invasive dysenteric diarrhoeal illness make clinical and laboratory diagnosis difficult. In addition, the change in antimicrobial resistance patterns with the change in the serogroup/serotype further highlights the need for accurate identification of Shigella spp. so that appropriate antimicrobial therapy may be administered.
+Same genus, but distinct metabolic and protein profiles, so their spectra separate well.
 
-Figure 5 is obtained by following a hierarchical clustering concept by applying linkages() through complete method following metric evaluation of euclidean to find the distance between each species, given by $$ d^2(r, s) = \frac{2n_r n_s}{n_r + n_s} \|\bar{x}_r - \bar{x}_s\|_2^2 $$, where || ||<sub>2</sub> is the euclidean distance, <i>x&#772;<sub>r</sub></i> and <i>x&#772;<sub>s</sub></i> are the centroids of the cluster <i>r</i> and <i>s</i>, and <i>n<sub>r</sub></i>, <i>n<sub>s</sub></i> are the number of elements in the cluster <i>r</i> and <i>s</i>.
+### Binarization: *Shigella* and *E. coli*
 
-### Results from df-analyze
+Binarizing the most prominent peaks showed that the *Shigella* species (*S. boydii*, *S. flexneri*, *S. sonnei*) sit very close to *Escherichia coli*. Some *Shigella* strains are often treated as a variant of *Escherichia*, and the two share so many proteins that their spectral profiles overlap.
+
+This matters clinically. *Shigella* is told apart from *E. coli* by pathogenicity, physiology (it doesn't ferment lactose or decarboxylate lysine) and serology, in four serogroups: A (*S. dysenteriae*, 12 serotypes), B (*S. flexneri*, 6), C (*S. boydii*, 18) and D (*S. sonnei*, 1). Yet 16S rRNA sequencing and MALDI-TOF MS can't separate them, and *Shigella*-like enteroinvasive *E. coli* causes the same dysentery. Because antimicrobial resistance changes with serogroup, correct identification decides the right treatment.
+
+### Clustering the species
+
+Species were clustered hierarchically with complete linkage over Euclidean distance. The distance between clusters $r$ and $s$, with centroids $\bar{x}_r, \bar{x}_s$ and sizes $n_r, n_s$, is
+
+$$
+d^2(r, s) = \frac{2 n_r n_s}{n_r + n_s} \lVert \bar{x}_r - \bar{x}_s \rVert_2^2
+$$
+
+The resulting dendrogram groups species by spectral similarity, and those groups track taxonomic proximity.

@@ -1,0 +1,10 @@
+# Link checking for the built site (site/). Used by CI and `make check`.
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "403", "429"]
+exclude = [
+  "^https://(www\\.)?linkedin\\.com",   # blocks automated requests
+  "^https://medium\\.com",              # blocks automated requests
+  "^http://127\\.0\\.0\\.1",
+  "fonts\\.(googleapis|gstatic)\\.com",
+]

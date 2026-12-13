@@ -1,28 +1,24 @@
 site_name: Rakshith Bangalore Nagaraju
 site_url: "https://rakshithbn.dev"
-repo_url: https://github.com/rakshith077-bn
+repo_url: https://github.com/rakshith077-bn/rakshith077-bn
+edit_uri: edit/main/docs/
 
 # Navigation
 nav:
   - Home: index.md
-  - About: about.md
-  - Projects: 
+  - About:
+    - About me: about.md
+    - How this site is built: colophon.md
+  - Projects:
+    - Huntline: projects/huntline.md
     - Peft-Kit: projects/peftkit.md
-    - Spectrometry: projects/spectrometry.md
     - Parasitic Egg: projects/parasiticegg.md
-    - Medical QA: projects/medicalqa.md
-    - Elevators: projects/elevator.md
-    - Perception: projects/perception.md
-    - Zombie: projects/zombie.md
-    - Document QA: projects/documentqa.md
-  - Blog: 
-    - PEFT: blog/peft.md
-    - Google Cloud: blog/googlecloud.md 
-    - Software Verification: blog/softwareverification.md
+    - Spectrometry: projects/spectrometry.md
+  - Blog:
+    - How GitHub Works: blog/github-workflow.md
+    - Fine-tuning with LoRA: blog/peft.md
+    - 30 Days of Google Cloud: blog/googlecloud.md
     - Cryptography: blog/cryptography.md
-    - xAI: blog/xai.md
-    - Life at X: blog/lifeatx.md
-    - Housing Situation: blog/housing.md
 
 # Manage Plugins
 plugins:
@@ -66,3 +62,5 @@ markdown_extensions:
 # Extras
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/github-workflow.css
+  - stylesheets/site.css

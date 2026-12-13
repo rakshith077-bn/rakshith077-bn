@@ -1,33 +1,42 @@
-title: About
-### Education
-   * `Master of Applied Computer Science/`
-         St. Francis Xavier University,
-         Antigonish, NS
-   * `Bachelore of Computer Science & Engineering/`
-        K S School of Engineering & Management,
-        Bengaluru, India
+title: About me
 
-### Leadership
+I've recently completed my Master Degree in Applied Computer Science from St. Francis Xavier University, and have previously completed my Bachelore's in Computer Science and Engienering. I care as much about developing a tool as much as documenting it. If nobody else can run it, it isn't finished.
 
-* `Google Developer Groups - Lead/`
-      Led a passionate group of 18 developers as a part of the Google Developer Group Program. Facilitated and delivered the Google Cloud program for 2 consecutive years, following 600+ registrations and 560+ successfull completion. Delivered 8 technical workshops, 3 webinars, 2 guest lectures and offered office hours to foster active community support and inclusion as a part of the program. Led organizational readiness for 8 programs, which include but are not subjected to Machine Learning Jam, Android Jam, Kaggle Hunt and many more.
-* `X-Patrol: General Member/` 
-      The X-patrol members are highly motivated student leaders capable of working in high-performance environments. X-PATROL was established to provide a safe and secure environment while promoting the Community Code and protecting the campus' liquor license. Responsibilities include but are not subjected to - work alongside the Safety and Security Officers to ensure the safety and security of students, staff and university guests. As X-Patrollers the student leaders are expected to perform a variety of duties and are entrusted with confidential material and have the ability to perform effectively in social situations.
-      
-### Community Involvement
+<p class="portrait"><img src="../rakshith.png" alt="Portrait of Rakshith" width="260"></p>
 
-Positions held at theU:
-   
-*  `Returning Officer`: Responsible for conducting elections for various positions across the Students Union board of St. Francis Xavier Unviersity.
-*  `Planning Committe, Core Member`: Responsibilites include but are not subjected to - familiarize members with the contents of the Strategic Plan of the students union for the current and the progressive years. Track, measure and promote the actions listed within the Strategic Plan. Guide the distribution of the Strategic Plan to St. Francis Xavier University, recommend updates to the Strategic Plan over time. Form a group of board members for the Strategic Plan. Develop a term of reference when the plan is to be updated
-*  `Society Review Committe`: The Community Affairs Committee assists the Board of Governors in its oversight of the effectiveness of community, stakeholder and public engagement, relationships and affairs, social and environmental responsibility, fund raising, and in the university achieving its strategic priorities in the areas of service, partnership, and reputation.
-*  `External Affairs Committe`: The External Affairs Committee supports the university in achieving its strategic priorities in the areas of teaching, learning, and research, to the extent that these are board-related areas. The committee aims to assist the Board Members in its oversight of the effectiveness of specifically designated areas of academic affairs, including academic appointments, and of student affairs, including student enrolment, engagement, and experience.
-*  `Writer and Editor for the Xaverian Daily`: Wrote for the News section, articles and covered stories around the happenings of St. Francis Xavier Unviersity under co-editors Halle Cordingley and Isabelle Vautour, publishing regularly each month. Reached out to various community members, organized interviews, and sought out potential newsworthy stories to write.
+## Education
 
-### Extracurricular Involvement
+| Degree | School | Location |
+|---|---|---|
+| Master of Applied Computer Science | St. Francis Xavier University | Antigonish, NS |
+| Bachelor of Engineering, Computer Science & Engineering | K S School of Engineering & Management | Bengaluru, India |
 
-*  Head Soccer Coach for a U-12 boys team at Elite Soccer Club, Bengaluru, India. During the tenure, the team won 2 championships hosted by JSW and has propelled players who currently represent the state.
+## Leadership
 
-*  Conducted AICTE sponsored activites which include Swatch Bharath Awareness programs and workshops, Tourism Awareness, Awareness about Digital Payments in Rural Areas.
+### Google Developer Groups, Lead
 
-*  Content Writer for All India Tech Media, India. Publishing regularly, the articles were centered around technical advancements in the field of ML an AI. Columnist contributing regularly to the weekly tech magazine.
+I led a team of 18 developers in the Google Developer Groups program as a lead. For two years in a row we ran the Google Cloud program on campus: more than 600 people registered and more than 560 completed it. Along the way I delivered 8 technical workshops, 3 webinars and 2 guest lectures, and held office hours for anyone stuck. I also prepared the chapter for 8 programs like the 30 Days of Google Cloud, Machine Learning Jam, Android Jam, Kaggle Hunt and many more. I wrote about it in [30 Days of Google Cloud](blog/googlecloud.md).
+
+### X-Patrol, member
+
+X-Patrol is StFX's student safety team. I worked alongside the university's Safety and Security officers to keep students, staff and guests safe at campus events, upheld the Community Code, and handled confidential information.
+
+## Students' Union, St. Francis Xavier University
+
+- **Returning Officer.** I ran elections for positions across the Students' Union board.
+- **Planning Committee, core member.** I helped the board understand the Students' Union Strategic Plan, tracked and promoted its actions, guided how it was shared with the university, and recommended updates.
+- **Society Review Committee** and **External Affairs Committee** member, supporting the board's oversight of community engagement and academic and student affairs.
+
+## Writing
+
+- **The Xaverian Daily**, news writer. I covered events at StFX, finding stories and interviewing members of the community and university.
+- **All India Tech Media**, columnist. I wrote regular articles on advances in machine learning and AI for a weekly tech magazine.
+
+## Before Canada
+
+- **Head coach, U-12 boys, Elite Soccer Club, Bengaluru.** Coached the U-14 and U-12 Boys team and  won 2, B division championships.
+- **AICTE programs.** I ran awareness programs and workshops on Swachh Bharat, tourism, and digital payments in several Indian rural places, in Karnataka.
+
+## Contact
+
+[Email](mailto:bnrakshith770@gmail.com) · [LinkedIn](https://www.linkedin.com/in/rakshithbn/) · [GitHub](https://github.com/rakshith077-bn) · [Medium](https://medium.com/@rakshithbn)
