@@ -14,7 +14,9 @@ Convolutional networks already show strong potential here, but parasite eggs var
 
 ## Approach
 
+<!-- vale off -->
 <figure class="dia"><div class="dia-scroll"><svg viewBox="0 0 1054 102" style="min-width:843px;aspect-ratio:1054/102" role="img" aria-label="Parasitic egg pipeline"><defs><marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect x="10" y="16" width="170" height="70" rx="8" class="db "/><text x="95.0" y="47.0" text-anchor="middle" class="dt">Chula-ParasitEgg-11</text><text x="95.0" y="65.0" text-anchor="middle" class="ds">11,000 images</text><line x1="182" y1="51.0" x2="223" y2="51.0" class="da" marker-end="url(#da)"/><rect x="226" y="16" width="170" height="70" rx="8" class="db "/><text x="311.0" y="47.0" text-anchor="middle" class="dt">Degradation</text><text x="311.0" y="65.0" text-anchor="middle" class="ds">crop, blur, noise, gamma</text><line x1="398" y1="51.0" x2="439" y2="51.0" class="da" marker-end="url(#da)"/><rect x="442" y="16" width="170" height="70" rx="8" class="db hl"/><text x="527.0" y="47.0" text-anchor="middle" class="dt">Features</text><text x="527.0" y="65.0" text-anchor="middle" class="ds">ResNet50 · then Peft-Kit</text><line x1="614" y1="51.0" x2="655" y2="51.0" class="da" marker-end="url(#da)"/><rect x="658" y="16" width="170" height="70" rx="8" class="db "/><text x="743.0" y="47.0" text-anchor="middle" class="dt">df-analyze</text><text x="743.0" y="65.0" text-anchor="middle" class="ds">NB, RF, SGD, LR, KNN…</text><line x1="830" y1="51.0" x2="871" y2="51.0" class="da" marker-end="url(#da)"/><rect x="874" y="16" width="170" height="70" rx="8" class="db "/><text x="959.0" y="47.0" text-anchor="middle" class="dt">Evaluation</text><text x="959.0" y="65.0" text-anchor="middle" class="ds">holdout + 5-fold CV</text></svg></div><figcaption>Both phases share the pipeline; only the feature extractor changes, from ResNet50 in phase 1 to a LoRA-tuned ViT in phase 2.</figcaption></figure>
+<!-- vale on -->
 
 1. **Phase 1:** extract image features with a ResNet50 model and run them through [df-analyze](https://github.com/stfxecutables/df-analyze), an automated machine learning tool that tests many classifiers.
 2. **Phase 2:** fine-tune a Vision Transformer with Peft-Kit, then run the same df-analyze comparison.
@@ -71,8 +73,8 @@ In phase 2, Random Forest and KNN improved markedly and were consistent across c
 
 | Team | Approach | F1 | mIoU |
 |---|---|---:|---:|
-| NEGu (1st) | CBNetV2, a composite of FPN backbones, with pseudo-labelling | 0.995 | 0.942 |
-| ZUSFTA (2nd) | With pseudo-labelling | 0.989 | 0.932 |
+| NEGu (first place) | CBNetV2, a composite of FPN backbones, with pseudo-labelling | 0.995 | 0.942 |
+| ZUSFTA (second place) | With pseudo-labelling | 0.989 | 0.932 |
 | BAD crew | Ensemble of 5 models: Cascade R-CNN, GFL with FPN, HTC, HRNetV2, HTC X101 | 0.987 | 0.930 |
 
 !!! note "Reading this comparison"

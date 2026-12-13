@@ -21,7 +21,9 @@ All of it ran with a team of 18 developers. In total I prepared the chapter for 
 
 Running a learning program at this scale is half teaching and half operations. Most programs that lose people lose them on the operations side: registrations that never turn into a first lab, or participants stuck for days on an account issue.
 
+<!-- vale off -->
 <figure class="dia"><div class="dia-scroll"><svg viewBox="0 0 1054 102" style="min-width:843px;aspect-ratio:1054/102" role="img" aria-label="Program flow for 30 Days of Google Cloud"><defs><marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect x="10" y="16" width="170" height="70" rx="8" class="db "/><text x="95.0" y="47.0" text-anchor="middle" class="dt">Register</text><text x="95.0" y="65.0" text-anchor="middle" class="ds">600+ sign-ups</text><line x1="182" y1="51.0" x2="223" y2="51.0" class="da" marker-end="url(#da)"/><rect x="226" y="16" width="170" height="70" rx="8" class="db hl"/><text x="311.0" y="47.0" text-anchor="middle" class="dt">Set up</text><text x="311.0" y="65.0" text-anchor="middle" class="ds">accounts, first lab</text><line x1="398" y1="51.0" x2="439" y2="51.0" class="da" marker-end="url(#da)"/><rect x="442" y="16" width="170" height="70" rx="8" class="db "/><text x="527.0" y="47.0" text-anchor="middle" class="dt">Weekly labs</text><text x="527.0" y="65.0" text-anchor="middle" class="ds">workshops + webinars</text><line x1="614" y1="51.0" x2="655" y2="51.0" class="da" marker-end="url(#da)"/><rect x="658" y="16" width="170" height="70" rx="8" class="db "/><text x="743.0" y="47.0" text-anchor="middle" class="dt">Office hours</text><text x="743.0" y="65.0" text-anchor="middle" class="ds">get unstuck</text><line x1="830" y1="51.0" x2="871" y2="51.0" class="da" marker-end="url(#da)"/><rect x="874" y="16" width="170" height="70" rx="8" class="db "/><text x="959.0" y="47.0" text-anchor="middle" class="dt">Complete</text><text x="959.0" y="65.0" text-anchor="middle" class="ds">560+ finished</text></svg></div><figcaption>Teaching happens in the middle; most drop-off happens at the edges, between registering and the first lab.</figcaption></figure>
+<!-- vale on -->
 
 ## What I'd tell another lead
 
@@ -33,7 +35,7 @@ Running a learning program at this scale is half teaching and half operations. M
 
 **Track completion every week, not at the end.** Knowing who stalled at week two lets you reach out while it still helps.
 
-**Use guest speakers for the "why".** Labs teach how. A practitioner showing what they build with these tools is what keeps people going through week three.
+**Use guest speakers for the "why."** Labs teach how. A practitioner showing what they build with these tools is what keeps people going through week three.
 
 ## Why it mattered to me
 
