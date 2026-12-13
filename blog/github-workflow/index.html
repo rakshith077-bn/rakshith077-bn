@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        // for search plugin notably
+        const base_url = "https://rakshithbn.dev/";
+    </script>
+    <script>
+    const darkTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    darkTheme.onchange = (e) => {
+        if (e.matches) {
+            document.documentElement.classList.add("dark")
+            localStorage.theme = 'dark';
+        } else {
+            document.documentElement.classList.remove("dark")
+            localStorage.removeItem("theme")
+        }
+    };
+
+    // On page load. Priotiry to lcaolStorage
+    if (localStorage.theme === "dark") {
+        document.documentElement.classList.add("dark")
+    } else if (localStorage.theme === "light") {
+        document.documentElement.classList.remove("dark")
+    } else if (darkTheme.matches) {
+        document.documentElement.classList.add("dark")
+    } else {
+        document.documentElement.classList.remove("dark")
+    }
+
+    // set the layout based on localStorage
+    document.documentElement.classList.add(localStorage.getItem("html-layout") || "layout-fixed");
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How GitHub Works - Rakshith Bangalore Nagaraju</title>
+    
+
+
+<title>How GitHub Works</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://rakshithbn.dev/blog/github-workflow/">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="How GitHub Works">
+
+
+
+
+
+<meta property="og:url" content="https://rakshithbn.dev/blog/github-workflow/">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="How GitHub Works">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    <link rel="icon" href="../../img/favicon.ico">
+
+    <link href="../../css/base.css" rel="stylesheet">
+    <link href="../../css/geist.css" rel="stylesheet">
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="../../css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="../../css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+    <link href="../../stylesheets/extra.css" rel="stylesheet">
+    <link href="../../stylesheets/github-workflow.css" rel="stylesheet">
+    <link href="../../termynal.css" rel="stylesheet">
+
+    
+
+    <script src="../../js/callbacks.js"></script>
+
+    
+    <!-- katex -->
+<link rel="stylesheet" href="../../css/katex.min.css">
+<!-- The loading of KaTeX is deferred to speed up page rendering -->
+<script defer src="../../js/katex.min.js"></script>
+<!-- To automatically render math in text elements, include the auto-render extension: -->
+<script defer src="../../js/auto-render.min.js"
+    onload='renderMathInElement(document.body, "{}");'></script>
+    
+
+    
+
+    
+
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div id="inner-body" class="bg-background relative z-10 flex min-h-svh flex-col">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="menu-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)"
+                class="group whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:text-accent-foreground px-4 py-2 has-[&gt;svg]:px-3 extend-touch-target h-8 touch-manipulation items-center justify-start gap-2.5 !p-0 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent dark:hover:bg-transparent flex lg:hidden"
+                type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="radix-«Rmplb»"
+                data-state="closed">
+                <div class="relative flex h-8 w-4 items-center justify-center">
+                    <div class="relative size-4">
+                        <!-- 16px x 16px -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="0" x2="16" y1="5" y2="5"
+                                class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                            <line x1="0" x2="16" y1="11" y2="11"
+                                class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+                        </svg>
+                    </div>
+
+                    <span class="sr-only">Toggle Menu</span>
+                </div>
+                <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+            </button>
+            <a data-slot="button"
+                class="items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 hidden h-8 lg:flex"
+                href="https://rakshithbn.dev/">
+                <span class="size-8 flex flex-row justify-center items-center">
+                    
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"
+    class="size-5">
+    <rect width="256" height="256" fill="none"></rect>
+    <line x1="208" y1="128" x2="128" y2="208" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="32"></line>
+    <line x1="192" y1="40" x2="40" y2="192" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="32"></line>
+</svg>
+
+
+                </span>
+
+                
+                <h1 class="pr-2">Rakshith Bangalore Nagaraju</h1>
+                
+            </a>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <button data-slot="dialog-trigger" onclick="onSearchBarClick(event)"
+    class="inline-flex items-center gap-2 whitespace-nowrap rounded-md text-sm transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-secondary/80 px-4 py-2 has-[&gt;svg]:px-3 bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-12 md:w-40 lg:w-56 xl:w-64"
+    type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="radix-«R66plb»" data-state="closed">
+    <span class="text-muted-foreground hidden lg:inline-flex">Search documentation...</span>
+    <span class="text-muted-foreground inline-flex lg:hidden">Search...</span>
+    <div class="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
+        <kbd
+            class="bg-background text-muted-foreground pointer-events-none flex h-5 items-center justify-center gap-1 rounded border px-1 font-sans text-[0.7rem] font-medium select-none [&amp;_svg:not([class*='size-'])]:size-3">Ctrl</kbd><kbd
+            class="bg-background text-muted-foreground pointer-events-none flex h-5 items-center justify-center gap-1 rounded border px-1 font-sans text-[0.7rem] font-medium select-none [&amp;_svg:not([class*='size-'])]:size-3 aspect-square">K</kbd>
+    </div>
+</button>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-search size-4 shrink-0 opacity-50">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-autocomplete="list" role="combobox" aria-expanded="true"
+                    aria-controls="radix-«r1t6»" aria-labelledby="radix-«r1t7»" id="radix-«r1t8»" type="text" value=""
+                    aria-activedescendant="radix-«r1th»" oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+                    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px ml-2 hidden lg:block">
+                </div>
+                <a target="_blank" rel="noreferrer" data-slot="button"
+                    class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 rounded-md gap-1.5 px-3 has-[&gt;svg]:px-2.5 h-8 shadow-none"
+                    href="https://github.com/rakshith077-bn">
+                    <svg viewBox="0 0 438.549 438.549">
+                        <path fill="currentColor"
+                            d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+                        </path>
+                    </svg>
+                    
+                    <span id="stargazers" class="text-muted-foreground w-8 text-xs tabular-nums" onload="test()">
+                    </span>
+                    
+                </a>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+                    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px 3xl:flex hidden">
+                </div>
+                <button data-slot="button"
+                    class="items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 size-8 3xl:flex hidden"
+                    title="Toggle layout" onclick="toggleLayout(event)">
+                    <span class="sr-only">Toggle layout</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-gallery-horizontal">
+                        <path d="M2 3v18"></path>
+                        <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+                        <path d="M22 3v18"></path>
+                    </svg>
+                </button>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+                    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+                </div>
+                <button data-slot="button"
+                    class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 group/toggle extend-touch-target size-8"
+                    title="Toggle theme" onclick="onThemeSwitch(event)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="size-4.5">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+                        <path d="M12 3l0 18"></path>
+                        <path d="M12 9l4.65 -4.65"></path>
+                        <path d="M12 14.3l7.37 -7.37"></path>
+                        <path d="M12 19.6l8.85 -8.85"></path>
+                    </svg>
+                    <span class="sr-only">Toggle theme</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div data-slot="sidebar-wrapper" style="--sidebar-width: 16rem; --sidebar-width-icon: 3rem;"
+                    class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]">
+                    <div data-slot="sidebar"
+                        class="text-sidebar-foreground w-(--sidebar-width) flex-col sticky top-[calc(var(--header-height)+1px)] z-30 hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] bg-transparent lg:flex">
+                        <div data-slot="sidebar-content" data-sidebar="content"
+                            class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden no-scrollbar px-2 pb-12">
+                            <div class="h-(--top-spacing) shrink-0"></div>
+                            <div view-transition-name="sidebar" data-slot="sidebar-group" data-sidebar="group"
+    class="relative flex w-full min-w-0 flex-col p-2 no-scrollbar">
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+    
+    <div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+        <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+            <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+                
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Home
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/about/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        About
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                
+            </ul>
+        </div>
+    </div>
+    
+
+    
+    
+    <div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+        <div data-slot="sidebar-group-label" data-sidebar="group-label"
+            class="ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 text-xs outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&amp;&gt;svg]:size-4 [&amp;&gt;svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 text-muted-foreground font-medium">
+            Projects</div>
+        <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+            <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/peftkit/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Peft-Kit
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/spectrometry/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Spectrometry
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/parasiticegg/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Parasitic Egg
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/medicalqa/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Medical QA
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/elevator/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Elevators
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/perception/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Perception
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/zombie/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Zombie
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/projects/documentqa/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Document QA
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+            </ul>
+        </div>
+    </div>
+    
+    
+    
+    <div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+        <div data-slot="sidebar-group-label" data-sidebar="group-label"
+            class="ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 text-xs outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&amp;&gt;svg]:size-4 [&amp;&gt;svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 text-muted-foreground font-medium">
+            Blog</div>
+        <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+            <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/peft/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        PEFT
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/googlecloud/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Google Cloud
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/softwareverification/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Software Verification
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/cryptography/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Cryptography
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/xai/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        xAI
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/lifeatx/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Life at X
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="/blog/housing/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        Housing Situation
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+                <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="/blog/github-workflow/"
+        class="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer/menu-button flex items-center gap-2 rounded-md p-2 text-left outline-hidden ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md">
+
+        
+        How GitHub Works
+        
+
+        
+
+        
+
+        
+    </a>
+</li>
+                
+            </ul>
+        </div>
+    </div>
+    
+    
+
+
+    
+</div>
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div data-slot="docs" class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1
+          class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl"
+        >
+          How GitHub Works
+        </h1>
+
+        <div class="flex items-center gap-2 pt-1.5">
+          
+<button onclick="fetch(`../..`).then((r) => r.blob()).then((blob) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]))" 
+        data-slot="button" 
+        class="cursor-pointer inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-md gap-1.5 px-3 has-[&>svg]:px-2.5 h-8 shadow-none md:h-7 md:text-[0.8rem]">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+    <path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+</svg>
+<span class="max-md:hidden">Copy Page</span>
+</button> 
+          
+          <a
+            data-slot="button"
+            id="previous-button"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-secondary text-secondary-foreground hover:bg-secondary/80 extend-touch-target size-8 shadow-none md:size-7"
+            href="/blog/housing/"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="tabler-icon tabler-icon-arrow-left"
+            >
+              <path d="M5 12l14 0"></path>
+              <path d="M5 12l6 6"></path>
+              <path d="M5 12l6 -6"></path>
+            </svg>
+            <span class="sr-only">Previous</span>
+          </a>
+           
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+       
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="how-one-change-moves-through-a-github-org-repo">How one change moves through a GitHub org repo</h1>
+<p>A single feature followed from an empty repo in an organization to production: 17 steps across your laptop, GitHub, the pull request, GitHub Actions and reviewers. Click any number in the chart to jump to its commands.</p>
+<p class="ghwf-note">The org (acme-corp), people, commit IDs and command output are sample values.</p>
+
+<figure class="ghwf"><div class="ghwf-scroll"><svg viewBox="0 0 2080 920" role="img" aria-label="Swimlane chart of one change moving from the working tree to a squash merge into protected main, deploy and release."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--gh-f)"/></marker></defs>
+<rect x="0" y="60" width="2080" height="240" class="pl"/><rect x="0" y="60" width="180" height="240" class="pc"/>
+<text x="16" y="86" text-anchor="start" class="lt"><tspan x="16" dy="0">Your laptop</tspan></text>
+<text x="16" y="115" text-anchor="start" class="ls"><tspan x="16" dy="0">Working tree</tspan></text>
+<line x1="190" y1="110" x2="2060" y2="110" class="sub"/>
+<text x="16" y="185" text-anchor="start" class="ls"><tspan x="16" dy="0">Staging area</tspan></text>
+<line x1="190" y1="180" x2="2060" y2="180" class="sub"/>
+<text x="16" y="255" text-anchor="start" class="ls"><tspan x="16" dy="0">Local repo (.git)</tspan></text>
+<line x1="190" y1="250" x2="2060" y2="250" class="sub"/>
+<rect x="0" y="310" width="2080" height="210" class="pl"/><rect x="0" y="310" width="180" height="210" class="pc"/>
+<text x="16" y="336" text-anchor="start" class="lt"><tspan x="16" dy="0">GitHub (origin)</tspan></text>
+<text x="16" y="375" text-anchor="start" class="ls"><tspan x="16" dy="0">main · protected</tspan></text>
+<line x1="190" y1="370" x2="2060" y2="370" class="sub"/>
+<text x="16" y="465" text-anchor="start" class="ls"><tspan x="16" dy="0">feature/42-…</tspan></text>
+<line x1="190" y1="460" x2="2060" y2="460" class="sub"/>
+<rect x="0" y="530" width="2080" height="110" class="pl"/><rect x="0" y="530" width="180" height="110" class="pc"/>
+<text x="16" y="556" text-anchor="start" class="lt"><tspan x="16" dy="0">Issues &amp; PRs</tspan></text>
+<rect x="0" y="650" width="2080" height="130" class="pl"/><rect x="0" y="650" width="180" height="130" class="pc"/>
+<text x="16" y="676" text-anchor="start" class="lt"><tspan x="16" dy="0">GitHub Actions</tspan></text>
+<rect x="0" y="790" width="2080" height="120" class="pl"/><rect x="0" y="790" width="180" height="120" class="pc"/>
+<text x="16" y="816" text-anchor="start" class="lt"><tspan x="16" dy="0">Reviewers</tspan></text>
+<line x1="240" y1="46" x2="240" y2="910" class="gd"/>
+<a href="#s1"><circle cx="240" cy="28" r="14" class="num"/><text x="240" y="33" text-anchor="middle" class="nt">1</text></a>
+<line x1="350" y1="46" x2="350" y2="910" class="gd"/>
+<a href="#s2"><circle cx="350" cy="28" r="14" class="num"/><text x="350" y="33" text-anchor="middle" class="nt">2</text></a>
+<line x1="460" y1="46" x2="460" y2="910" class="gd"/>
+<a href="#s3"><circle cx="460" cy="28" r="14" class="num"/><text x="460" y="33" text-anchor="middle" class="nt">3</text></a>
+<line x1="570" y1="46" x2="570" y2="910" class="gd"/>
+<a href="#s4"><circle cx="570" cy="28" r="14" class="num"/><text x="570" y="33" text-anchor="middle" class="nt">4</text></a>
+<line x1="680" y1="46" x2="680" y2="910" class="gd"/>
+<a href="#s5"><circle cx="680" cy="28" r="14" class="num"/><text x="680" y="33" text-anchor="middle" class="nt">5</text></a>
+<line x1="790" y1="46" x2="790" y2="910" class="gd"/>
+<a href="#s6"><circle cx="790" cy="28" r="14" class="num"/><text x="790" y="33" text-anchor="middle" class="nt">6</text></a>
+<line x1="900" y1="46" x2="900" y2="910" class="gd"/>
+<a href="#s7"><circle cx="900" cy="28" r="14" class="num"/><text x="900" y="33" text-anchor="middle" class="nt">7</text></a>
+<line x1="1010" y1="46" x2="1010" y2="910" class="gd"/>
+<a href="#s8"><circle cx="1010" cy="28" r="14" class="num"/><text x="1010" y="33" text-anchor="middle" class="nt">8</text></a>
+<line x1="1120" y1="46" x2="1120" y2="910" class="gd"/>
+<a href="#s9"><circle cx="1120" cy="28" r="14" class="num"/><text x="1120" y="33" text-anchor="middle" class="nt">9</text></a>
+<line x1="1230" y1="46" x2="1230" y2="910" class="gd"/>
+<a href="#s10"><circle cx="1230" cy="28" r="14" class="num"/><text x="1230" y="33" text-anchor="middle" class="nt">10</text></a>
+<line x1="1340" y1="46" x2="1340" y2="910" class="gd"/>
+<a href="#s11"><circle cx="1340" cy="28" r="14" class="num"/><text x="1340" y="33" text-anchor="middle" class="nt">11</text></a>
+<line x1="1450" y1="46" x2="1450" y2="910" class="gd"/>
+<a href="#s12"><circle cx="1450" cy="28" r="14" class="num"/><text x="1450" y="33" text-anchor="middle" class="nt">12</text></a>
+<line x1="1560" y1="46" x2="1560" y2="910" class="gd"/>
+<a href="#s13"><circle cx="1560" cy="28" r="14" class="num"/><text x="1560" y="33" text-anchor="middle" class="nt">13</text></a>
+<line x1="1670" y1="46" x2="1670" y2="910" class="gd"/>
+<a href="#s14"><circle cx="1670" cy="28" r="14" class="num"/><text x="1670" y="33" text-anchor="middle" class="nt">14</text></a>
+<line x1="1780" y1="46" x2="1780" y2="910" class="gd"/>
+<a href="#s15"><circle cx="1780" cy="28" r="14" class="num"/><text x="1780" y="33" text-anchor="middle" class="nt">15</text></a>
+<line x1="1890" y1="46" x2="1890" y2="910" class="gd"/>
+<a href="#s16"><circle cx="1890" cy="28" r="14" class="num"/><text x="1890" y="33" text-anchor="middle" class="nt">16</text></a>
+<line x1="2000" y1="46" x2="2000" y2="910" class="gd"/>
+<a href="#s17"><circle cx="2000" cy="28" r="14" class="num"/><text x="2000" y="33" text-anchor="middle" class="nt">17</text></a>
+<line x1="240" y1="370" x2="2050" y2="370" class="main"/>
+<line x1="460" y1="250" x2="1450" y2="250" class="fl"/>
+<line x1="900" y1="460" x2="1670" y2="460" class="fr"/>
+<line x1="1060" y1="585" x2="1620" y2="585" class="prl"/>
+<circle cx="240" cy="370" r="7" class="dot dk"/>
+<text x="240" y="352" text-anchor="middle" class=""><tspan x="240" dy="0">init commit</tspan></text>
+<text x="240" y="402" text-anchor="middle" class="m"><tspan x="240" dy="0">ruleset on main:</tspan><tspan x="240" dy="16">PR + 1 approval</tspan><tspan x="240" dy="16">+ CI green</tspan></text>
+<text x="240" y="709" text-anchor="middle" class="m"><tspan x="240" dy="0">ci.yml +</tspan><tspan x="240" dy="16">deploy.yml</tspan></text>
+<text x="240" y="844" text-anchor="middle" class="m"><tspan x="240" dy="0">team: write</tspan><tspan x="240" dy="16">CODEOWNERS</tspan></text>
+<line x1="350" y1="360" x2="350" y2="261" class="ar " marker-end="url(#a)"/>
+<circle cx="350" cy="250" r="7" class="dot do"/>
+<text x="350" y="236" text-anchor="middle" class=""><tspan x="350" dy="0">main</tspan></text>
+<text x="358" y="334" text-anchor="start" class="cm"><tspan x="358" dy="0">git clone</tspan></text>
+<circle cx="460" cy="250" r="7" class="dot db"/>
+<text x="460" y="274" text-anchor="middle" class="cm"><tspan x="460" dy="0">switch -c</tspan><tspan x="460" dy="16">feature/42</tspan></text>
+<rect x="410" y="563" width="100" height="44" rx="6" class="bx "/>
+<text x="460.0" y="582.0" text-anchor="middle" class="bt"><tspan x="460.0" dy="0">Issue #42</tspan><tspan x="460.0" dy="16">refund API</tspan></text>
+<circle cx="570" cy="110" r="7" class="dot db"/>
+<text x="570" y="94" text-anchor="middle" class=""><tspan x="570" dy="0">edit files</tspan></text>
+<text x="558" y="132" text-anchor="end" class="m"><tspan x="558" dy="0">M refunds.py</tspan></text>
+<line x1="578" y1="116" x2="671" y2="174" class="ar b" marker-end="url(#ab)"/>
+<circle cx="680" cy="180" r="7" class="dot db"/>
+<text x="666" y="200" text-anchor="end" class="cm"><tspan x="666" dy="0">git add</tspan></text>
+<line x1="688" y1="186" x2="781" y2="244" class="ar b" marker-end="url(#ab)"/>
+<circle cx="790" cy="250" r="7" class="dot db"/>
+<text x="776" y="272" text-anchor="end" class="cm"><tspan x="776" dy="0">git commit</tspan><tspan x="776" dy="16">a1f3c9e</tspan></text>
+<line x1="795" y1="257" x2="896" y2="451" class="ar b" marker-end="url(#ab)"/>
+<circle cx="900" cy="460" r="7" class="dot db"/>
+<text x="900" y="486" text-anchor="middle" class="m"><tspan x="900" dy="0">a1f3c9e</tspan></text>
+<text x="908" y="330" text-anchor="start" class="cm"><tspan x="908" dy="0">git push -u</tspan></text>
+<line x1="1010" y1="463" x2="1010" y2="561" class="ar " marker-end="url(#a)"/>
+<rect x="960" y="563" width="100" height="44" rx="6" class="bx "/>
+<text x="1010.0" y="582.0" text-anchor="middle" class="bt"><tspan x="1010.0" dy="0">PR #57 open</tspan><tspan x="1010.0" dy="16">feature → main</tspan></text>
+<text x="1018" y="506" text-anchor="start" class="cm"><tspan x="1018" dy="0">gh pr create</tspan></text>
+<line x1="1010" y1="608" x2="1010" y2="824" class="ar ds" marker-end="url(#a)"/>
+<text x="1010" y="846" text-anchor="middle" class="m"><tspan x="1010" dy="0">auto-requests</tspan><tspan x="1010" dy="16">@maya-r</tspan></text>
+<line x1="1120" y1="591" x2="1120" y2="688" class="ar " marker-end="url(#a)"/>
+<rect x="1070" y="690" width="100" height="50" rx="6" class="bx bad"/>
+<text x="1120.0" y="712.0" text-anchor="middle" class="bt"><tspan x="1120.0" dy="0">CI run #1</tspan><tspan x="1120.0" dy="16">lint ✓ test ✗</tspan></text>
+<path d="M1114 579l12 12m0-12l-12 12" class="xb"/>
+<text x="1120" y="571" text-anchor="middle" class="bad"><tspan x="1120" dy="0">checks ✗</tspan></text>
+<text x="1128" y="619" text-anchor="start" class="cm"><tspan x="1128" dy="0">pull_request</tspan></text>
+<line x1="1230" y1="826" x2="1230" y2="593" class="ar " marker-end="url(#a)"/>
+<rect x="1180" y="828" width="100" height="44" rx="6" class="bx bad"/>
+<text x="1230.0" y="847.0" text-anchor="middle" class="bt"><tspan x="1230.0" dy="0">@maya-r</tspan><tspan x="1230.0" dy="16">changes req.</tspan></text>
+<circle cx="1230" cy="585" r="6" class="dot dr"/>
+<text x="1230" y="571" text-anchor="middle" class="bad"><tspan x="1230" dy="0">review</tspan></text>
+<circle cx="1285" cy="370" r="7" class="dot dk"/>
+<text x="1275" y="356" text-anchor="end" class="m"><tspan x="1275" dy="0">c9d01a3 · #55</tspan></text>
+<circle cx="1340" cy="110" r="7" class="dot db"/>
+<text x="1340" y="94" text-anchor="middle" class=""><tspan x="1340" dy="0">fix bug</tspan></text>
+<line x1="1340" y1="118" x2="1340" y2="240" class="ar b" marker-end="url(#ab)"/>
+<text x="1348" y="180" text-anchor="start" class="cm"><tspan x="1348" dy="0">add +</tspan><tspan x="1348" dy="16">commit</tspan></text>
+<circle cx="1340" cy="250" r="7" class="dot db"/>
+<line x1="1340" y1="258" x2="1340" y2="450" class="ar b" marker-end="url(#ab)"/>
+<text x="1348" y="425" text-anchor="start" class="cm"><tspan x="1348" dy="0">push</tspan></text>
+<circle cx="1340" cy="460" r="7" class="dot db"/>
+<text x="1348" y="484" text-anchor="start" class="m"><tspan x="1348" dy="0">b7e2d40</tspan></text>
+<line x1="1340" y1="468" x2="1340" y2="688" class="ar " marker-end="url(#a)"/>
+<circle cx="1340" cy="585" r="6" class="dot dG"/>
+<rect x="1290" y="690" width="100" height="50" rx="6" class="bx ok"/>
+<text x="1340.0" y="712.0" text-anchor="middle" class="bt"><tspan x="1340.0" dy="0">CI run #2</tspan><tspan x="1340.0" dy="16">all ✓</tspan></text>
+<line x1="1292" y1="364" x2="1441" y2="256" class="ar " marker-end="url(#a)"/>
+<text x="1322" y="328" text-anchor="end" class="cm"><tspan x="1322" dy="0">git fetch</tspan></text>
+<circle cx="1450" cy="250" r="7" class="dot db"/>
+<text x="1462" y="272" text-anchor="start" class="cm"><tspan x="1462" dy="0">rebase onto</tspan><tspan x="1462" dy="16">origin/main</tspan></text>
+<line x1="1450" y1="258" x2="1450" y2="450" class="ar b" marker-end="url(#ab)"/>
+<text x="1458" y="420" text-anchor="start" class="cm"><tspan x="1458" dy="0">--force-</tspan><tspan x="1458" dy="16">with-lease</tspan></text>
+<circle cx="1450" cy="460" r="7" class="dot db"/>
+<text x="1458" y="484" text-anchor="start" class="m"><tspan x="1458" dy="0">3e81f0c</tspan></text>
+<line x1="1450" y1="468" x2="1450" y2="688" class="ar " marker-end="url(#a)"/>
+<circle cx="1450" cy="585" r="6" class="dot dG"/>
+<rect x="1400" y="690" width="100" height="50" rx="6" class="bx ok"/>
+<text x="1450.0" y="712.0" text-anchor="middle" class="bt"><tspan x="1450.0" dy="0">CI run #3</tspan><tspan x="1450.0" dy="16">all ✓</tspan></text>
+<line x1="1560" y1="826" x2="1560" y2="593" class="ar " marker-end="url(#a)"/>
+<rect x="1510" y="828" width="100" height="44" rx="6" class="bx ok"/>
+<text x="1560.0" y="847.0" text-anchor="middle" class="bt"><tspan x="1560.0" dy="0">@maya-r</tspan><tspan x="1560.0" dy="16">approved ✓</tspan></text>
+<circle cx="1560" cy="585" r="6" class="dot dG"/>
+<text x="1560" y="571" text-anchor="middle" class="ok"><tspan x="1560" dy="0">mergeable</tspan></text>
+<line x1="1670" y1="452" x2="1670" y2="383" class="ar " marker-end="url(#a)"/>
+<circle cx="1670" cy="370" r="11" class="dot dy"/>
+<text x="1670" y="348" text-anchor="middle" class=""><tspan x="1670" dy="0">e4a77f2 squash</tspan></text>
+<text x="1670" y="486" text-anchor="middle" class="m"><tspan x="1670" dy="0">branch</tspan><tspan x="1670" dy="16">deleted</tspan></text>
+<text x="1678" y="420" text-anchor="start" class="cm"><tspan x="1678" dy="0">merge</tspan></text>
+<rect x="1618" y="563" width="104" height="44" rx="6" class="bx "/>
+<text x="1670.0" y="582.0" text-anchor="middle" class="bt"><tspan x="1670.0" dy="0">PR #57 merged</tspan><tspan x="1670.0" dy="16">#42 closed</tspan></text>
+<line x1="1780" y1="374" x2="1780" y2="681" class="ar " marker-end="url(#a)"/>
+<text x="1788" y="420" text-anchor="start" class="cm"><tspan x="1788" dy="0">on: push</tspan></text>
+<rect x="1728" y="683" width="104" height="64" rx="6" class="bx ok"/>
+<text x="1780.0" y="704.0" text-anchor="middle" class="bt"><tspan x="1780.0" dy="0">deploy.yml</tspan><tspan x="1780.0" dy="16">staging ✓</tspan><tspan x="1780.0" dy="16">prod ✓</tspan></text>
+<line x1="1780" y1="826" x2="1780" y2="750" class="ar " marker-end="url(#a)"/>
+<rect x="1728" y="828" width="104" height="44" rx="6" class="bx "/>
+<text x="1780.0" y="847.0" text-anchor="middle" class="bt"><tspan x="1780.0" dy="0">release lead</tspan><tspan x="1780.0" dy="16">OKs prod</tspan></text>
+<rect x="1852" y="357" width="76" height="26" rx="4" class="tag"/>
+<text x="1890" y="375" text-anchor="middle" class="bt"><tspan x="1890" dy="0">v1.4.0</tspan></text>
+<text x="1890" y="348" text-anchor="middle" class="m"><tspan x="1890" dy="0">tag → e4a77f2</tspan></text>
+<rect x="1840" y="563" width="100" height="44" rx="6" class="bx "/>
+<text x="1890.0" y="582.0" text-anchor="middle" class="bt"><tspan x="1890.0" dy="0">Release</tspan><tspan x="1890.0" dy="16">v1.4.0</tspan></text>
+<line x1="2000" y1="360" x2="2000" y2="261" class="ar " marker-end="url(#a)"/>
+<text x="2008" y="334" text-anchor="start" class="cm"><tspan x="2008" dy="0">git pull</tspan></text>
+<circle cx="2000" cy="250" r="7" class="dot dk"/>
+<text x="2010" y="270" text-anchor="start" class="m"><tspan x="2010" dy="0">main =</tspan><tspan x="2010" dy="16">e4a77f2</tspan></text>
+<circle cx="2000" cy="110" r="7" class="dot do"/>
+<text x="2000" y="94" text-anchor="middle" class=""><tspan x="2000" dy="0">up to date</tspan></text>
+<text x="2000" y="176" text-anchor="middle" class="cm"><tspan x="2000" dy="0">branch -D</tspan><tspan x="2000" dy="16">feature/42</tspan></text>
+</svg></div><figcaption>Time runs left to right. Blue is the feature branch, solid line is protected main. The yellow dot is the only way code reaches main: a squash merge of an approved PR with green checks. Scroll sideways to see the full chart.</figcaption></figure>
+
+<h2 id="set-up-the-org-repo">Set up the org repo</h2>
+<p>An org admin creates the repo once. Everything that makes it an organisational repo, not a personal one, lives here: team permissions, branch rules, owners and automation.</p>
+<p><a id="s1"></a></p>
+<h3 id="1-create-the-repo-inside-the-org-and-lock-down-main">1. Create the repo inside the org and lock down main</h3>
+<p>The repo belongs to acme-corp, not a person. Access comes from teams. A ruleset on main means nobody, admins included, pushes to it directly: every change arrives through a reviewed PR with green CI.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>repo<span class="w"> </span>create<span class="w"> </span>acme-corp/payments-api<span class="w"> </span>--private<span class="w"> </span>--add-readme
+✓<span class="w"> </span>Created<span class="w"> </span>repository<span class="w"> </span>acme-corp/payments-api<span class="w"> </span>on<span class="w"> </span>GitHub
+$<span class="w"> </span>gh<span class="w"> </span>api<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>orgs/acme-corp/teams/payments/repos/acme-corp/payments-api<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-f<span class="w"> </span><span class="nv">permission</span><span class="o">=</span>push
+</code></pre></div>
+<p>Ruleset (Settings → Rules → Rulesets → target: default branch): require a pull request, 1 approval, review from Code Owners, status check <code>ci / test</code>, block force pushes and deletions.</p>
+<div class="highlight"><pre><span></span><code># .github/CODEOWNERS  (who must review what)
+*            @acme-corp/payments
+/billing/    @maya-r
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># .github/workflows/ci.yml  (runs on every PR)</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ci</span>
+<span class="nt">on</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pull_request</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">lint</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install ruff &amp;&amp; ruff check .</span>
+<span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-python@v5</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> python-version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3.12&quot;</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install -r requirements.txt</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pytest -q</span>
+</code></pre></div>
+<h2 id="get-it-on-your-laptop">Get it on your laptop</h2>
+<p>Cloning copies the full history into a hidden .git folder and wires up a remote called origin. Work starts from an issue, on a branch named after it.</p>
+<p><a id="s2"></a></p>
+<h3 id="2-clone">2. Clone</h3>
+<p>You now have three places a file can be: the working tree (files you see), the staging area (the next commit being assembled) and the local repo (commits).</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:acme-corp/payments-api.git
+Cloning<span class="w"> </span>into<span class="w"> </span><span class="s1">&#39;payments-api&#39;</span>...
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>payments-api<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>-v
+origin<span class="w">  </span>git@github.com:acme-corp/payments-api.git<span class="w"> </span><span class="o">(</span>fetch<span class="o">)</span>
+origin<span class="w">  </span>git@github.com:acme-corp/payments-api.git<span class="w"> </span><span class="o">(</span>push<span class="o">)</span>
+</code></pre></div>
+<p><a id="s3"></a></p>
+<h3 id="3-open-an-issue-then-branch-from-it">3. Open an issue, then branch from it</h3>
+<p>A branch is a movable pointer to a commit; creating one copies nothing. Issue number in the name keeps the trail linked.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>issue<span class="w"> </span>create<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Add refund endpoint&quot;</span><span class="w"> </span>--label<span class="w"> </span>feature
+https://github.com/acme-corp/payments-api/issues/42
+$<span class="w"> </span>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/42-refund-endpoint
+Switched<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>new<span class="w"> </span>branch<span class="w"> </span><span class="s1">&#39;feature/42-refund-endpoint&#39;</span>
+</code></pre></div>
+<h2 id="make-a-change">Make a change</h2>
+<p>Edits sit in the working tree until you choose what goes into a commit. Nothing has left your laptop yet.</p>
+<p><a id="s4"></a></p>
+<h3 id="4-edit-files">4. Edit files</h3>
+<p>Git notices the changes but records nothing.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>status<span class="w"> </span>--short
+<span class="w"> </span>M<span class="w"> </span>app/refunds.py
+??<span class="w"> </span>tests/test_refunds.py
+</code></pre></div>
+<p><a id="s5"></a></p>
+<h3 id="5-stage">5. Stage</h3>
+<p>git add copies the current version of those files into the staging area. The column moves from right to left in the status output.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>app/refunds.py<span class="w"> </span>tests/test_refunds.py
+$<span class="w"> </span>git<span class="w"> </span>status<span class="w"> </span>--short
+M<span class="w">  </span>app/refunds.py
+A<span class="w">  </span>tests/test_refunds.py
+</code></pre></div>
+<p><a id="s6"></a></p>
+<h3 id="6-commit">6. Commit</h3>
+<p>A commit is a full snapshot plus author, message and a pointer to its parent. Its ID (a1f3c9e) is a hash of all of that.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Add POST /refunds endpoint (#42)&quot;</span>
+<span class="o">[</span>feature/42-refund-endpoint<span class="w"> </span>a1f3c9e<span class="o">]</span><span class="w"> </span>Add<span class="w"> </span>POST<span class="w"> </span>/refunds<span class="w"> </span>endpoint<span class="w"> </span><span class="o">(</span><span class="c1">#42)</span>
+<span class="w"> </span><span class="m">2</span><span class="w"> </span>files<span class="w"> </span>changed,<span class="w"> </span><span class="m">64</span><span class="w"> </span>insertions<span class="o">(</span>+<span class="o">)</span>,<span class="w"> </span><span class="m">3</span><span class="w"> </span>deletions<span class="o">(</span>-<span class="o">)</span>
+$<span class="w"> </span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-2
+a1f3c9e<span class="w"> </span><span class="o">(</span>HEAD<span class="w"> </span>-&gt;<span class="w"> </span>feature/42-refund-endpoint<span class="o">)</span><span class="w"> </span>Add<span class="w"> </span>POST<span class="w"> </span>/refunds<span class="w"> </span>endpoint<span class="w"> </span><span class="o">(</span><span class="c1">#42)</span>
+5d0b2e1<span class="w"> </span><span class="o">(</span>origin/main,<span class="w"> </span>main<span class="o">)</span><span class="w"> </span>Initial<span class="w"> </span>commit
+</code></pre></div>
+<h2 id="share-it">Share it</h2>
+<p>Pushing creates the branch on GitHub. The PR is a request to move that branch's commits into main, and it's where checks, review and discussion attach.</p>
+<p><a id="s7"></a></p>
+<h3 id="7-push-the-branch">7. Push the branch</h3>
+<p>-u links your local branch to origin's copy, so later pushes and pulls need no arguments.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feature/42-refund-endpoint
+<span class="w"> </span>*<span class="w"> </span><span class="o">[</span>new<span class="w"> </span>branch<span class="o">]</span><span class="w">      </span>feature/42-refund-endpoint<span class="w"> </span>-&gt;<span class="w"> </span>feature/42-refund-endpoint
+branch<span class="w"> </span><span class="s1">&#39;feature/42-refund-endpoint&#39;</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>track<span class="w"> </span><span class="s1">&#39;origin/feature/42-refund-endpoint&#39;</span>.
+</code></pre></div>
+<p><a id="s8"></a></p>
+<h3 id="8-open-the-pull-request">8. Open the pull request</h3>
+<p>"Closes #42" will auto-close the issue on merge. CODEOWNERS matches the changed paths and requests @maya-r automatically.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--base<span class="w"> </span>main<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;Add refund endpoint&quot;</span><span class="w"> </span>--body<span class="w"> </span><span class="s2">&quot;Closes #42&quot;</span>
+https://github.com/acme-corp/payments-api/pull/57
+</code></pre></div>
+<h2 id="checks-and-review">Checks and review</h2>
+<p>Every push to the PR branch re-runs CI. The PR stays blocked until checks pass and a code owner approves.</p>
+<p><a id="s9"></a></p>
+<h3 id="9-ci-runs-on-the-pr">9. CI runs on the PR</h3>
+<p>The pull_request event starts ci.yml on a fresh GitHub-hosted runner. A failing required check blocks the merge button.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>pr<span class="w"> </span>checks<span class="w"> </span><span class="m">57</span>
+Some<span class="w"> </span>checks<span class="w"> </span>were<span class="w"> </span>not<span class="w"> </span>successful
+<span class="m">1</span><span class="w"> </span>failing,<span class="w"> </span><span class="m">1</span><span class="w"> </span>successful,<span class="w"> </span><span class="m">0</span><span class="w"> </span>skipped,<span class="w"> </span>and<span class="w"> </span><span class="m">0</span><span class="w"> </span>pending<span class="w"> </span>checks
+
+X<span class="w">  </span>ci<span class="w"> </span>/<span class="w"> </span><span class="nb">test</span><span class="w">   </span>1m12s
+✓<span class="w">  </span>ci<span class="w"> </span>/<span class="w"> </span>lint<span class="w">   </span>18s
+</code></pre></div>
+<p><a id="s10"></a></p>
+<h3 id="10-code-owner-requests-changes">10. Code owner requests changes</h3>
+<p>Review comments attach to lines of the diff. "Request changes" blocks merging until that reviewer approves.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>pr<span class="w"> </span>view<span class="w"> </span><span class="m">57</span><span class="w"> </span>--comments
+maya-r<span class="w"> </span>requested<span class="w"> </span>changes
+<span class="w">  </span>app/refunds.py:41<span class="w">  </span>Reject<span class="w"> </span>refunds<span class="w"> </span>above<span class="w"> </span>the<span class="w"> </span>original<span class="w"> </span>charge.
+</code></pre></div>
+<p><a id="s11"></a></p>
+<h3 id="11-fix-commit-push-again">11. Fix, commit, push again</h3>
+<p>Same loop as steps 4–7. The new commit lands on the PR automatically and CI re-runs.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>app/refunds.py
+$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Cap refund at charge amount&quot;</span>
+<span class="o">[</span>feature/42-refund-endpoint<span class="w"> </span>b7e2d40<span class="o">]</span><span class="w"> </span>Cap<span class="w"> </span>refund<span class="w"> </span>at<span class="w"> </span>charge<span class="w"> </span>amount
+$<span class="w"> </span>git<span class="w"> </span>push
+<span class="w">   </span>a1f3c9e..b7e2d40<span class="w">  </span>feature/42-refund-endpoint<span class="w"> </span>-&gt;<span class="w"> </span>feature/42-refund-endpoint
+</code></pre></div>
+<h2 id="keep-up-with-main">Keep up with main</h2>
+<p>While you worked, a teammate merged PR #55 (c9d01a3). Rebasing replays your commits on top of the new main, so the PR is tested against what main actually is now.</p>
+<p><a id="s12"></a></p>
+<h3 id="12-fetch-rebase-force-push-safely">12. Fetch, rebase, force-push safely</h3>
+<p>Replayed commits get new parents, so new IDs (3e81f0c). The remote branch must be overwritten: --force-with-lease does that only if nobody else pushed to it since your last fetch. On a conflict: fix the files, git add, git rebase --continue.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>fetch<span class="w"> </span>origin
+<span class="w">   </span>5d0b2e1..c9d01a3<span class="w">  </span>main<span class="w">       </span>-&gt;<span class="w"> </span>origin/main
+$<span class="w"> </span>git<span class="w"> </span>rebase<span class="w"> </span>origin/main
+Successfully<span class="w"> </span>rebased<span class="w"> </span>and<span class="w"> </span>updated<span class="w"> </span>refs/heads/feature/42-refund-endpoint.
+$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>--force-with-lease
+<span class="w"> </span>+<span class="w"> </span>b7e2d40...3e81f0c<span class="w"> </span>feature/42-refund-endpoint<span class="w"> </span>-&gt;<span class="w"> </span>feature/42-refund-endpoint<span class="w"> </span><span class="o">(</span>forced<span class="w"> </span>update<span class="o">)</span>
+</code></pre></div>
+<h2 id="merge-and-ship">Merge and ship</h2>
+<p>Approval plus green checks unlocks the merge. Merging to main is itself an event that triggers deployment.</p>
+<p><a id="s13"></a></p>
+<h3 id="13-approve">13. Approve</h3>
+<p>Run by the reviewer. The PR now shows as mergeable.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>pr<span class="w"> </span>review<span class="w"> </span><span class="m">57</span><span class="w"> </span>--approve
+✓<span class="w"> </span>Approved<span class="w"> </span>pull<span class="w"> </span>request<span class="w"> </span>acme-corp/payments-api#57
+</code></pre></div>
+<p><a id="s14"></a></p>
+<h3 id="14-squash-merge">14. Squash-merge</h3>
+<p>Both commits collapse into one new commit on main (e4a77f2), so main reads as one line per PR. The feature branch is deleted; nothing is lost because main holds the result. The ruleset is why the shortcut fails:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>pr<span class="w"> </span>merge<span class="w"> </span><span class="m">57</span><span class="w"> </span>--squash<span class="w"> </span>--delete-branch
+✓<span class="w"> </span>Squashed<span class="w"> </span>and<span class="w"> </span>merged<span class="w"> </span>pull<span class="w"> </span>request<span class="w"> </span>acme-corp/payments-api#57<span class="w"> </span><span class="o">(</span>Add<span class="w"> </span>refund<span class="w"> </span>endpoint<span class="o">)</span>
+✓<span class="w"> </span>Deleted<span class="w"> </span>remote<span class="w"> </span>branch<span class="w"> </span>feature/42-refund-endpoint
+
+$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w">          </span><span class="c1"># trying to skip the PR</span>
+remote:<span class="w"> </span>error:<span class="w"> </span>GH013:<span class="w"> </span>Repository<span class="w"> </span>rule<span class="w"> </span>violations<span class="w"> </span>found<span class="w"> </span><span class="k">for</span><span class="w"> </span>refs/heads/main.
+remote:<span class="w"> </span>-<span class="w"> </span>Changes<span class="w"> </span>must<span class="w"> </span>be<span class="w"> </span>made<span class="w"> </span>through<span class="w"> </span>a<span class="w"> </span>pull<span class="w"> </span>request.
+<span class="w"> </span>!<span class="w"> </span><span class="o">[</span>remote<span class="w"> </span>rejected<span class="o">]</span><span class="w"> </span>main<span class="w"> </span>-&gt;<span class="w"> </span>main<span class="w"> </span><span class="o">(</span>push<span class="w"> </span>declined<span class="w"> </span>due<span class="w"> </span>to<span class="w"> </span>repository<span class="w"> </span>rule<span class="w"> </span>violations<span class="o">)</span>
+</code></pre></div>
+<p><a id="s15"></a></p>
+<h3 id="15-deploy-from-main">15. Deploy from main</h3>
+<p>deploy.yml listens for pushes to main. The production environment is configured to wait for a required reviewer before the job runs.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># .github/workflows/deploy.yml</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deploy</span>
+<span class="nt">on</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">push</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">staging</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">staging</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./scripts/deploy.sh staging</span>
+<span class="w">  </span><span class="nt">production</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">needs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">staging</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span><span class="w">   </span><span class="c1"># required reviewer: release lead</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./scripts/deploy.sh production</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>run<span class="w"> </span>watch
+✓<span class="w"> </span>main<span class="w"> </span>deploy<span class="w"> </span>·<span class="w"> </span>1m48s
+<span class="w">  </span>✓<span class="w"> </span>staging
+<span class="w">  </span>✓<span class="w"> </span>production
+</code></pre></div>
+<p><a id="s16"></a></p>
+<h3 id="16-tag-a-release">16. Tag a release</h3>
+<p>A tag is a fixed name for one commit. The release adds notes built from merged PR titles.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>v1.4.0<span class="w"> </span>--target<span class="w"> </span>main<span class="w"> </span>--generate-notes
+https://github.com/acme-corp/payments-api/releases/tag/v1.4.0
+</code></pre></div>
+<p><a id="s17"></a></p>
+<h3 id="17-everyone-syncs">17. Everyone syncs</h3>
+<p>Pull fast-forwards your main to e4a77f2. Use -D, not -d: the squash made a new commit, so git can't see your old branch commits inside main.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>switch<span class="w"> </span>main
+$<span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>--prune
+Updating<span class="w"> </span>5d0b2e1..e4a77f2
+Fast-forward
+$<span class="w"> </span>git<span class="w"> </span>branch<span class="w"> </span>-D<span class="w"> </span>feature/42-refund-endpoint
+Deleted<span class="w"> </span>branch<span class="w"> </span>feature/42-refund-endpoint<span class="w"> </span><span class="o">(</span>was<span class="w"> </span>3e81f0c<span class="o">)</span>.
+</code></pre></div>
+<h2 id="under-the-hood">Under the hood</h2>
+<h3 id="git-vs-github">Git vs GitHub</h3>
+<p>Git is the version-control program on your laptop. GitHub hosts a copy (origin) and adds what git lacks: orgs and teams, PRs, reviews, rulesets and Actions. Rules are enforced on GitHub at push and merge time, never locally.</p>
+<h3 id="originmain-is-a-cache">origin/main is a cache</h3>
+<p>It's your laptop's last-known copy of GitHub's main. It only moves when you fetch or pull, which is why step 12 starts with a fetch.</p>
+<h3 id="why-commit-ids-change-on-rebase">Why commit IDs change on rebase</h3>
+<p>A commit ID hashes the snapshot plus its parent. New parent, new ID: b7e2d40 became 3e81f0c, and the remote needed a force-push to accept the rewrite.</p>
+<h3 id="merge-styles">Merge styles</h3>
+<p>Squash: one new commit per PR, clean history (used here). Merge commit: keeps every commit plus a join commit. Rebase merge: replays the commits onto main. Orgs usually choose one in the repo settings.</p>
+  </div>
+</article>
+                                <div class="mx-auto flex flex-wrap h-16 w-full max-w-2xl items-center gap-2 px-4 md:px-0">
+    
+    <a data-slot="button"
+        class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-secondary text-secondary-foreground hover:bg-secondary/80 h-8 rounded-md gap-1.5 px-3 has-[&gt;svg]:px-2.5 shadow-none"
+        href="/blog/housing/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="tabler-icon tabler-icon-arrow-left ">
+            <path d="M5 12l14 0"></path>
+            <path d="M5 12l6 6"></path>
+            <path d="M5 12l6 -6"></path>
+        </svg>
+        <span class="max-[500px]:hidden">Housing Situation</span>
+    </a>
+    
+    
+</div>
+                                <dialog id="bottom-sidebar" onclick="onBottomSidebarDialogClick(event)" class="bg-transparent"
+    style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 58px); min-width: max-content; --radix-popper-transform-origin: 0% 0px; will-change: transform; z-index: 50; --radix-popper-available-width: 504px; --radix-popper-available-height: 857px; --radix-popper-anchor-width: 72.94999694824219px; --radix-popper-anchor-height: 32px;">
+    <div data-side="bottom" data-align="start" data-state="open" role="dialog" data-slot="popover-content"
+        class="text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 origin-(--radix-popover-content-transform-origin) border outline-hidden bg-background/90 no-scrollbar h-(--radix-popper-available-height) w-(--radix-popper-available-width) overflow-y-auto rounded-none border-none p-0 shadow-none backdrop-blur duration-100"
+        style="--radix-popover-content-transform-origin: var(--radix-popper-transform-origin); --radix-popover-content-available-width: var(--radix-popper-available-width); --radix-popover-content-available-height: var(--radix-popper-available-height); --radix-popover-trigger-width: var(--radix-popper-anchor-width); --radix-popover-trigger-height: var(--radix-popper-anchor-height);"
+        tabindex="-1">
+        <div class="flex flex-col gap-12 overflow-auto px-6 py-6">
+            
+            
+            
+
+            
+            <div class="flex flex-col gap-4">
+                <div class="text-muted-foreground text-sm font-medium">Menu</div>
+                <div class="flex flex-col gap-3">
+                    
+                    <a class="text-2xl font-medium" href="../..">
+                        
+                        Home
+                        
+                    </a>
+                    
+                    <a class="text-2xl font-medium" href="../../about/">
+                        
+                        About
+                        
+                    </a>
+                    
+                </div>
+            </div>
+            
+
+            
+            <div class="flex flex-col gap-8">
+                
+                <div class="flex flex-col gap-4">
+                    <div class="text-muted-foreground text-sm font-medium">Projects</div>
+                    
+                    <div class="flex flex-col gap-3">
+                        
+                        <a class="text-2xl font-medium" href="../../projects/peftkit/">
+                            
+                            Peft-Kit
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/spectrometry/">
+                            
+                            Spectrometry
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/parasiticegg/">
+                            
+                            Parasitic Egg
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/medicalqa/">
+                            
+                            Medical QA
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/elevator/">
+                            
+                            Elevators
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/perception/">
+                            
+                            Perception
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/zombie/">
+                            
+                            Zombie
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../../projects/documentqa/">
+                            
+                            Document QA
+                            
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                
+                <div class="flex flex-col gap-4">
+                    <div class="text-muted-foreground text-sm font-medium">Blog</div>
+                    
+                    <div class="flex flex-col gap-3">
+                        
+                        <a class="text-2xl font-medium" href="../peft/">
+                            
+                            PEFT
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../googlecloud/">
+                            
+                            Google Cloud
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../softwareverification/">
+                            
+                            Software Verification
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../cryptography/">
+                            
+                            Cryptography
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../xai/">
+                            
+                            xAI
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../lifeatx/">
+                            
+                            Life at X
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="../housing/">
+                            
+                            Housing Situation
+                            
+                        </a>
+                        
+                        <a class="text-2xl font-medium" href="./">
+                            
+                            How GitHub Works
+                            
+                        </a>
+                        
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+            
+
+        </div>
+    </div>
+</dialog>
+                            </div>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                <div view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#set-up-the-org-repo"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Set up the org repo
+        </a>
+        
+        
+        <a href="#1-create-the-repo-inside-the-org-and-lock-down-main"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            1. Create the repo inside the org and lock down main
+        </a>
+        
+        
+
+        
+        <a href="#get-it-on-your-laptop"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Get it on your laptop
+        </a>
+        
+        
+        <a href="#2-clone"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            2. Clone
+        </a>
+        
+        <a href="#3-open-an-issue-then-branch-from-it"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            3. Open an issue, then branch from it
+        </a>
+        
+        
+
+        
+        <a href="#make-a-change"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Make a change
+        </a>
+        
+        
+        <a href="#4-edit-files"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            4. Edit files
+        </a>
+        
+        <a href="#5-stage"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            5. Stage
+        </a>
+        
+        <a href="#6-commit"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            6. Commit
+        </a>
+        
+        
+
+        
+        <a href="#share-it"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Share it
+        </a>
+        
+        
+        <a href="#7-push-the-branch"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            7. Push the branch
+        </a>
+        
+        <a href="#8-open-the-pull-request"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            8. Open the pull request
+        </a>
+        
+        
+
+        
+        <a href="#checks-and-review"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Checks and review
+        </a>
+        
+        
+        <a href="#9-ci-runs-on-the-pr"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            9. CI runs on the PR
+        </a>
+        
+        <a href="#10-code-owner-requests-changes"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            10. Code owner requests changes
+        </a>
+        
+        <a href="#11-fix-commit-push-again"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            11. Fix, commit, push again
+        </a>
+        
+        
+
+        
+        <a href="#keep-up-with-main"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Keep up with main
+        </a>
+        
+        
+        <a href="#12-fetch-rebase-force-push-safely"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            12. Fetch, rebase, force-push safely
+        </a>
+        
+        
+
+        
+        <a href="#merge-and-ship"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Merge and ship
+        </a>
+        
+        
+        <a href="#13-approve"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            13. Approve
+        </a>
+        
+        <a href="#14-squash-merge"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            14. Squash-merge
+        </a>
+        
+        <a href="#15-deploy-from-main"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            15. Deploy from main
+        </a>
+        
+        <a href="#16-tag-a-release"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            16. Tag a release
+        </a>
+        
+        <a href="#17-everyone-syncs"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            17. Everyone syncs
+        </a>
+        
+        
+
+        
+        <a href="#under-the-hood"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="2">
+            Under the hood
+        </a>
+        
+        
+        <a href="#git-vs-github"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            Git vs GitHub
+        </a>
+        
+        <a href="#originmain-is-a-cache"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            origin/main is a cache
+        </a>
+        
+        <a href="#why-commit-ids-change-on-rebase"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            Why commit IDs change on rebase
+        </a>
+        
+        <a href="#merge-styles"
+            class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+            data-active="false" data-depth="3">
+            Merge styles
+        </a>
+        
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="../../termynal.js"></script>
+
+
+    
+
+    <script src="../../js/copy-button.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    <script>fetchStargazers("https://github.com/rakshith077-bn");</script>
+    
+    
+    
+    <script src="../../js/socket.io.min.js"></script>
+<script>
+    function randomString(length = 10) {
+        const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const array = new Uint32Array(length);
+        crypto.getRandomValues(array);
+        return Array.from(array, x => chars[x % chars.length]).join('');
+    }
+
+    /**
+     * Executes code using Programiz REPL via socket.io
+     * @param {string} lang - Programming language (e.g., "python", "cpp", "javascript")
+     * @param {string} code - Code to execute
+     * @returns {Promise<{output:string,ok:boolean}>} Promise resolving to the output
+     */
+    function runCodexec(code, lang) {
+        console.log(`Running code in ${lang}:`, code);
+        if (!["r", "c", "cpp", "csharp", "java", "python", "javascript", "typescript", "scala", "dart", "ruby", "golang", "php", "swift", "rust"].includes(lang)) {
+            return Promise.reject(new Error(`Unsupported language: ${lang}`));
+        }
+        const sessionId = randomString();
+        const socket = io(`wss://${lang}.repl-web.programiz.com`, {
+            path: "/socket.io",
+            transports: ["websocket"],
+            query: {
+                sessionId,
+                lang,
+                EIO: "3",
+            },
+        });
+
+        const id = `${lang}/${sessionId}`;
+
+
+        return new Promise((resolve, reject) => {
+            let timeout;
+            let result = ""
+            let ok = true;
+
+            socket.on("connect_error", (err) => {
+                console.error(`[${id}] Connection error:`, err);
+                reject(err);
+            });
+
+            socket.on("connect", () => {
+                console.log(`[${id}] Connected`);
+                console.log(`[${id}] Code:\n${code}`);
+                socket.emit("run", { code });
+            });
+
+            socket.on("disconnect", () => {
+                clearTimeout(timeout);
+                // remove bottom marker and trim
+                result = result.replace("=== Code Execution Successful ===", "").trim(); // trim trailing newlines
+                resolve({ output: result, ok });
+                console.log(`[${id}] Disconnected`);
+            });
+
+            socket.on("output", ({ output }) => {
+                console.log(`[${id}] Output received:`, output);
+                if (output.slice(0, 6) === "ERROR!") {
+                    ok = false;
+                    // we try to retrieve the error message in the next message
+                    return
+                }
+                // append output
+                result += output;
+            });
+
+            // safety timeout
+            timeout = setTimeout(() => {
+                reject(new Error(`[${id}] Timeout while waiting for output`));
+                socket.disconnect();
+            }, 10000);
+        });
+    }
+
+</script>
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"],
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>
